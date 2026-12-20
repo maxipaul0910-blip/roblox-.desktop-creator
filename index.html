@@ -8,9 +8,49 @@
     <h1>
         Roblox Shortcut Creator
     </h1>
-    <h3>
-        Put the Link of your roblox game in the buttom field
-    </h3>
-    <input type="url">
+
+    <label>id of the roblox game</label><br>
+    <input type="text" class="link" style="width: 300px;" required placeholder="95247567343484"><br>
+    <label>Name of the Shortcut</label><br>
+    <input type="text" class="name" style="width: 300px;" required placeholder="Piano Hub"><br>
+    <label>Name or Path of the Icon (optional)</label><br>
+    <input type="text" class="icon" style="width: 300px;" placeholder="/home/[username]/Desktop/piano.png"><br><br>
+    <button id="submit">Get File</button>
+
+    <p id="output" style="white-space: pre-line;"</p>
+    <script>
+        const linkInput = document.querySelector(".link");
+        const nameInput = document.querySelector(".name");
+      const button = document.querySelector("#submit");
+      const output = document.querySelector("#output");
+
+      button.addEventListener("click", () => {
+       // 1. Stop the function if the input is empty
+    if (linkInput.value.trim() === '') {
+      alert('Filling in the ID is required'); // Optional message
+      input.focus(); // Puts the cursor back in the box
+      return;
+    }
+
+     // 1. Stop the function if the input is empty
+    if (nameInput.value.trim() === '') {
+      alert('Filling in the Name is required'); // Optional message
+      input.focus(); // Puts the cursor back in the box
+      return;
+    }
+        // 1. Grab the text inside the input
+        const userLink = linkInput.value;
+        const userName = nameInput.value;
+
+        // 2. Combine it with your other text using backticks (`)
+        const combinedText = `[Desktop Entry]\n
+Name=${userName}\n
+Type=Link\n
+URL[$e]=https://www.roblox.com/games/start?launchData=%7B%22Joined%22%3A+true%7D&placeId=${userLink}`;
+
+        // 3. Output it onto the page
+        output.textContent = combinedText;
+      });
+    </script>
 </body>
 </html>

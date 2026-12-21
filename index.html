@@ -8,7 +8,7 @@
     <h1>
         Roblox Shortcut Creator
     </h1>
-
+    <link  rel="stylesheet" href="style.css">
     <label>id of the roblox game</label><br>
     <input type="text" class="link" style="width: 300px;" required placeholder="95247567343484"><br>
     <label>Name of the Shortcut</label><br>
@@ -21,6 +21,7 @@
     <script>
         const linkInput = document.querySelector(".link");
         const nameInput = document.querySelector(".name");
+        const iconInput = document.querySelector(".icon");
       const button = document.querySelector("#submit");
       const output = document.querySelector("#output");
 
@@ -41,11 +42,13 @@
         // 1. Grab the text inside the input
         const userLink = linkInput.value;
         const userName = nameInput.value;
+        const userIcon = iconInput.value
 
         // 2. Combine it with your other text using backticks (`)
         const combinedText = `[Desktop Entry]\n
 Name=${userName}\n
 Type=Link\n
+Icon=${userIcon}\n
 URL[$e]=https://www.roblox.com/games/start?launchData=%7B%22Joined%22%3A+true%7D&placeId=${userLink}`;
 
         // 3. Output it onto the page

@@ -1,0 +1,23 @@
+@font-face {
+font-family: 'Roblox';
+src: url('Roblox.ttf') format('truetype');
+font-weight: normal;
+font-style: normal;
+font-display: swap;
+}
+
+h1 {
+    font-family: 'Roblox', sans-serif;
+}
+
+html {
+    background-color: greenyellow
+}
+
+input {
+    background-color: lightgreen
+}
+
+button {
+    background-color: palegreen
+}
